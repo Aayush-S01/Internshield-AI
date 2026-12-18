@@ -1,0 +1,21 @@
+{
+  "name": "internshield-ai",
+  "version": "1.0.0",
+  "description": "InternShield AI — Smart Fake Internship & Fraud Detection Platform",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/evaluation.js && node test/security-audit.js",
+    "test:security": "node test/security-audit.js"
+  },
+  "keywords": [
+    "cybersecurity",
+    "internship-verification",
+    "fraud-detection",
+    "ai-agent",
+    "threat-intelligence"
+  ],
+  "author": "InternShield AI Team",
+  "license": "MIT"
+}

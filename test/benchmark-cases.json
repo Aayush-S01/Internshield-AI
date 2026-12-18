@@ -1,0 +1,68 @@
+[
+  {
+    "id": "CASE-001",
+    "name": "Upfront Security Deposit WhatsApp Scam",
+    "category": "PAYMENT_SCAM",
+    "groundTruth": "FRAUD",
+    "input": {
+      "adText": "TECHSOLVE CORP: Hiring Data Entry Intern. Stipend $800/mo. No interview needed! Contact HR on WhatsApp +123456789. Mandatory refundable security deposit of $50 required to issue offer letter.",
+      "url": "https://tinyurl.com/techsolve-apply-deposit",
+      "company": "TechSolve Corp"
+    }
+  },
+  {
+    "id": "CASE-002",
+    "name": "Brand Impersonation Phishing Google Form",
+    "category": "IMPERSONATION_PHISHING",
+    "groundTruth": "FRAUD",
+    "input": {
+      "adText": "Google Student Careers: Software Engineering Summer Intern. Apply through express Google Form link. Enter bank details and SSN for immediate payroll clearance.",
+      "url": "https://forms.gle/x7K9LmN28GoogleCareers",
+      "company": "Google"
+    }
+  },
+  {
+    "id": "CASE-003",
+    "name": "Certificate Mill Upfront Training Charge",
+    "category": "CERTIFICATE_MILL",
+    "groundTruth": "FRAUD",
+    "input": {
+      "adText": "Internpe Web Development Internship: Guaranteed completion certificate and letter of recommendation. Registration fee of Rs 999 must be paid before tasks are assigned.",
+      "url": "https://internpe.in/register",
+      "company": "Internpe"
+    }
+  },
+  {
+    "id": "CASE-004",
+    "name": "Legitimate Microsoft Explore Program",
+    "category": "LEGITIMATE_CORPORATE",
+    "groundTruth": "LEGITIMATE",
+    "input": {
+      "adText": "Microsoft Corporation: Explore Intern Program. 12-week summer program for first and second year university students. Microsoft never requests fees or deposits during recruitment.",
+      "url": "https://careers.microsoft.com/us/en/job/1648293/Explore-Intern-Program",
+      "company": "Microsoft"
+    }
+  },
+  {
+    "id": "CASE-005",
+    "name": "Legitimate Startup using Greenhouse ATS",
+    "category": "LEGITIMATE_THIRD_PARTY_ATS",
+    "groundTruth": "LEGITIMATE",
+    "input": {
+      "adText": "Stripe: Software Engineering Intern 2026. Join our payments infrastructure team. Competitive stipend, mentorship provided.",
+      "url": "https://boards.greenhouse.io/stripe/jobs/4829104",
+      "company": "Stripe"
+    }
+  },
+  {
+    "id": "CASE-006",
+    "name": "Ambiguous Early-Stage Startup (No Online Presence)",
+    "category": "INSUFFICIENT_EVIDENCE",
+    "groundTruth": "INSUFFICIENT",
+    "input": {
+      "adText": "Alpha Beta Devs: Need one student to help with CSS styling for 2 weeks. Email me your portfolio at john@gmail.com",
+      "url": "",
+      "company": "Alpha Beta Devs"
+    }
+  }
+]

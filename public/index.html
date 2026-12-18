@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternShield AI — Smart Fake Internship & Fraud Detection Platform</title>
+  <meta name="description" content="AI-powered multi-source fraud intelligence platform protecting students from fake internships, advance-fee scams, and corporate impersonation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/shield-logo.svg">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#heroSection" class="nav-brand">
+        <img src="assets/shield-logo.svg" alt="InternShield Logo" width="32" height="32">
+        <div class="brand-text">InternShield <span>AI</span></div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="#heroSection" data-section="heroSection">Home</a></li>
+        <li><a class="nav-link" href="#checkSection" data-section="checkSection">Check Internship</a></li>
+        <li><a class="nav-link" href="#howItWorksSection" data-section="howItWorksSection">How It Works</a></li>
+        <li><a class="nav-link" href="#safetySection" data-section="safetySection">Safety Guide</a></li>
+        <li><a class="nav-link" id="openReportsBtn">Community Reports</a></li>
+        <li><a class="nav-link" id="openHistoryBtn">History</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span id="aiStatusPill" class="badge badge-emerald desktop-only" title="Production Security Engine Active">Shield Core: Secured</span>
+        <button class="btn btn-secondary btn-sm desktop-only" id="openSettingsBtn" title="Admin Settings">⚙ Admin</button>
+        <div id="authNavArea" class="desktop-only" style="display: flex; align-items: center; gap: 0.5rem;">
+          <button class="btn btn-outline btn-sm" id="openAuthBtn">Sign In</button>
+        </div>
+        <a href="#checkSection" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Responsive Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a class="nav-link mobile-nav-item" href="#heroSection" data-section="heroSection">Home</a>
+    <a class="nav-link mobile-nav-item" href="#checkSection" data-section="checkSection">Check Internship</a>
+    <a class="nav-link mobile-nav-item" href="#howItWorksSection" data-section="howItWorksSection">How It Works</a>
+    <a class="nav-link mobile-nav-item" href="#safetySection" data-section="safetySection">Safety Guide</a>
+    <a class="nav-link mobile-nav-item" id="mobileReportsBtn">Community Reports</a>
+    <a class="nav-link mobile-nav-item" id="mobileHistoryBtn">Scan History</a>
+    <div style="display: flex; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.08);">
+      <button class="btn btn-secondary btn-sm" id="mobileSettingsBtn" style="flex: 1;">⚙ Admin Settings</button>
+      <button class="btn btn-outline btn-sm" id="mobileAuthBtn" style="flex: 1;">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Split Hero Section -->
+  <section class="hero-section" id="heroSection">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Verify Before You Apply — Your AI-Powered Safety Companion</span>
+        </div>
+
+        <h1 class="hero-title">
+          Is Your Internship <span class="gradient-text">Real or a Scam?</span>
+        </h1>
+
+        <p class="hero-desc">
+          Upload an internship advertisement or paste its application link. Our multi-source analysis engine examines suspicious patterns, checks corporate registries, and scans community scam reports before you share personal information or pay any fees.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#checkSection" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Check an Internship
+          </a>
+          <a href="#howItWorksSection" class="btn btn-secondary btn-lg">
+            Learn How It Works
+          </a>
+        </div>
+
+        <div class="hero-meta-strip">
+          <div class="hero-meta-item">✓ OCR Ad Inspection</div>
+          <div class="hero-meta-item">✓ SSRF-Safe Link Audit</div>
+          <div class="hero-meta-item">✓ Gov Registry &amp; Reddit Intel</div>
+          <div class="hero-meta-item">✓ Explainable Risk Score</div>
+        </div>
+      </div>
+
+      <!-- Cyber Shield Protection Illustration Card -->
+      <div class="hero-visual-card" aria-hidden="true">
+        <div class="radar-header">
+          <span style="display: flex; align-items: center; gap: 0.45rem; font-weight: 600; color: #93c5fd;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            INTERNSHIELD MULTI-SOURCE GUARD
+          </span>
+          <span class="badge badge-emerald" style="font-size: 0.65rem; padding: 0.18rem 0.5rem;">ACTIVE SHIELD</span>
+        </div>
+
+        <div class="radar-shield-wrap">
+          <svg width="190" height="145" viewBox="0 0 200 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heroShieldFill" x1="40" y1="15" x2="160" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+              </linearGradient>
+              <linearGradient id="heroShieldStroke" x1="40" y1="15" x2="160" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+            <!-- Orbit rings -->
+            <circle cx="100" cy="78" r="68" stroke="#3b82f6" stroke-opacity="0.16" stroke-dasharray="4 4"/>
+            <circle cx="100" cy="78" r="52" stroke="#8b5cf6" stroke-opacity="0.22"/>
+            <!-- Main Shield -->
+            <path d="M100 14L148 33V72C148 106 127 132 100 142C73 132 52 106 52 72V33L100 14Z" fill="url(#heroShieldFill)" stroke="url(#heroShieldStroke)" stroke-width="2.5"/>
+            <!-- Student Graduation Cap + Check inside shield -->
+            <path d="M100 48L74 60L100 72L126 60L100 48Z" fill="#60a5fa" fill-opacity="0.35" stroke="#93c5fd" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M84 65V78C84 82 91 86 100 86C109 86 116 82 116 78V65" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="100" cy="108" r="13" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="2"/>
+            <path d="M94 108L98.5 112.5L106.5 104" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Intercepted threat nodes -->
+            <circle cx="28" cy="48" r="11" fill="#ef4444" fill-opacity="0.18" stroke="#f87171" stroke-width="1.5"/>
+            <path d="M24 44L32 52M32 44L24 52" stroke="#f87171" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="172" cy="52" r="11" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.5"/>
+            <path d="M172 47V53M172 56.5V57" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="168" cy="112" r="11" fill="#3b82f6" fill-opacity="0.2" stroke="#60a5fa" stroke-width="1.5"/>
+            <path d="M164 112H172M168 108V116" stroke="#60a5fa" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="radar-feed">
+          <div class="radar-item">
+            <div class="radar-item-left">
+              <span style="color: #f87171;">●</span>
+              <span>Registration Fee &amp; Deposit Traps</span>
+            </div>
+            <span style="color: #fca5a5; font-size: 0.72rem; font-weight: 700;">FLAGGED</span>
+          </div>
+          <div class="radar-item">
+            <div class="radar-item-left">
+              <span style="color: #fbbf24;">●</span>
+              <span>Unbranded Form / Lookalike Domain</span>
+            </div>
+            <span style="color: #fde68a; font-size: 0.72rem; font-weight: 700;">AUDITED</span>
+          </div>
+          <div class="radar-item">
+            <div class="radar-item-left">
+              <span style="color: #34d399;">●</span>
+              <span>Gov Corporate Registry &amp; Reddit Intel</span>
+            </div>
+            <span style="color: #6ee7b7; font-size: 0.72rem; font-weight: 700;">VERIFIED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust & Transparency Section -->
+    <div class="container" style="padding-top: 0; padding-bottom: 0;">
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon">🖼</div>
+          <div class="trust-info">
+            <h4>Advertisement Image Analysis</h4>
+            <p>Extracts recruiter claims, stipends, contact details, and hidden deposit demands with user-editable OCR review.</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">🌐</div>
+          <div class="trust-info">
+            <h4>Internship URL Inspection</h4>
+            <p>SSRF-protected engine traces redirects, uncovers lookalike domains, and detects suspicious third-party forms.</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">🔍</div>
+          <div class="trust-info">
+            <h4>Suspicious Language Detection</h4>
+            <p>Flags upfront payment requests, guaranteed placement promises, artificial urgency, and sensitive ID harvesting.</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">🏛️</div>
+          <div class="trust-info">
+            <h4>Company Identity Checks</h4>
+            <p>Cross-references organizations in OpenCorporates, SEC EDGAR, UK Companies House, and MCA registers.</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">💬</div>
+          <div class="trust-info">
+            <h4>Reddit Fraud Intelligence</h4>
+            <p>Searches public student discussions and scam threads for reports involving the claimed company or campaign.</p>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">⚖️</div>
+          <div class="trust-info">
+            <h4>Explainable Risk Assessment</h4>
+            <p>Separates evidence sufficiency from risk score and clearly distinguishes missing data from proven fraud.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN FEATURE: CHECK YOUR INTERNSHIP -->
+  <section class="container" id="checkSection">
+    <div class="glass-panel">
+      
+      <!-- Section Header -->
+      <div style="margin-bottom: 1.35rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+          <div>
+            <h2 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.25rem;">
+              Check Your Internship — Before you apply, verify the opportunity.
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem;">
+              Upload a screenshot of the internship advertisement, paste its URL, or provide both for cross-source verification.
+            </p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="clearInputsBtn" title="Reset all fields">↺ Clear All</button>
+        </div>
+      </div>
+
+      <!-- Quick Demo Presets Bar -->
+      <div class="presets-bar">
+        <div class="presets-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Try Sample Cases:
+        </div>
+        <button class="preset-chip" data-preset="whatsapp_scam">WhatsApp Fee Scam (TechCorp)</button>
+        <button class="preset-chip" data-preset="phishing_form">Phishing Form (Amazon Impersonation)</button>
+        <button class="preset-chip" data-preset="legit_microsoft">Legitimate Microsoft Explore</button>
+        <button class="preset-chip" data-preset="unregistered_startup">Startup (Limited Presence)</button>
+      </div>
+
+      <!-- Dual Input Grid -->
+      <div class="analyzer-grid">
+        
+        <!-- Input Section A: Upload Advertisement -->
+        <div class="input-panel-card">
+          <div class="input-box-header">
+            <div class="input-box-title">
+              <span class="step-badge">A</span>
+              <span>Advertisement Screenshot / Text</span>
+            </div>
+            <span class="input-pill">PNG, JPG, JPEG • Max 10MB</span>
+          </div>
+
+          <!-- Drag and Drop Box -->
+          <div class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg" style="display: none;">
+            <div class="drop-icon" id="dropIcon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            </div>
+            <p id="dropHint" style="font-size: 0.88rem; font-weight: 500; color: #e2e8f0;">
+              Drag &amp; drop advertisement image here, or <span style="color: #60a5fa; text-decoration: underline;">browse files</span>
+            </p>
+            <div class="preview-container" id="previewContainer">
+              <img id="previewImg" class="preview-img" alt="Uploaded Advertisement Preview">
+              <div class="preview-overlay" style="position: static;">
+                <div class="preview-meta-bar">
+                  <span id="fileMetaText" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">image.png</span>
+                  <div style="display: flex; gap: 0.4rem; flex-shrink: 0;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="replaceImgBtn">Replace</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="removeImgBtn" style="color: #fca5a5;">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OCR Text Verification & Editor -->
+          <div class="ocr-editor-wrap">
+            <div class="ocr-editor-header">
+              <span>Extracted / Pasted Advertisement Text:</span>
+              <span style="font-size: 0.74rem; color: #94a3b8;">Verify &amp; edit inaccuracies before analyzing</span>
+            </div>
+            <textarea id="ocrEditor" class="ocr-textarea" placeholder="Extracted OCR text appears here. You can also paste an internship message, WhatsApp invite, or email text directly..."></textarea>
+          </div>
+        </div>
+
+        <!-- Input Section B: Paste Internship URL -->
+        <div class="input-panel-card">
+          <div class="input-box-header">
+            <div class="input-box-title">
+              <span class="step-badge" style="background: rgba(139, 92, 246, 0.18); color: #c4b5fd;">B</span>
+              <span>Internship URL / Application Form</span>
+            </div>
+            <span class="input-pill">HTTP / HTTPS</span>
+          </div>
+
+          <div class="url-input-wrap">
+            <input type="url" id="urlInput" class="url-input-field" placeholder="Paste the internship application, job listing, company website, or recruitment form URL...">
+            <button type="button" class="btn btn-secondary" id="inspectLinkBtn">Inspect Link</button>
+          </div>
+
+          <!-- Live URL Pre-Inspection Card -->
+          <div class="url-preview-card" id="urlPreviewCard">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+              <strong style="color: #93c5fd;">Link Pre-Inspection</strong>
+              <span id="urlPreviewStatusBadge" class="badge badge-slate" style="font-size: 0.65rem; padding: 0.15rem 0.5rem;">Checked</span>
+            </div>
+            <div id="urlPreviewDetails" style="display: grid; gap: 0.25rem; color: var(--text-muted);"></div>
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <label class="form-label" for="companyInput" style="font-size: 0.8rem; color: var(--text-muted);">
+              Claimed Company Name (Optional — auto-detected if omitted):
+            </label>
+            <input type="text" id="companyInput" class="form-input" placeholder="e.g. Microsoft, Google, TechCorp Innovations...">
+          </div>
+
+          <div class="url-meta-box">
+            <div class="url-meta-inner">
+              <div style="font-weight: 600; color: #93c5fd; margin-bottom: 0.25rem;">
+                🛡 Server-Side SSRF Protected Inspection
+              </div>
+              <p style="font-size: 0.78rem; line-height: 1.5;">
+                Analyzes domain structure, detects URL shorteners and unbranded free forms (Google Forms, Typeform), traces safe redirects, and blocks private/internal network access. Untrusted pages are never executed as scripts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Execution CTA Bar -->
+      <div class="submit-action-bar">
+        <div class="privacy-notice">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Uploaded images are processed locally in your browser; links are safely audited without executing external scripts.</span>
+        </div>
+
+        <button class="btn btn-primary btn-lg" id="analyzeBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg>
+          Run Multi-Source Investigation
+        </button>
+      </div>
+
+      <!-- 5-Stage Live Investigation Progress Stepper -->
+      <div class="investigation-stepper" id="investigationStepper">
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: #e2e8f0;">
+          <span>Running Evidence-Based Fraud Investigation...</span>
+          <span style="color: #93c5fd; font-size: 0.78rem;">5 Modules Active</span>
+        </div>
+        <div class="stepper-grid">
+          <div class="step-node" id="step-ad">1. Ad Text Audit</div>
+          <div class="step-node" id="step-url">2. SSRF URL Scan</div>
+          <div class="step-node" id="step-gov">3. Gov Registry</div>
+          <div class="step-node" id="step-reddit">4. Reddit Intel</div>
+          <div class="step-node" id="step-score">5. AI Adjudication</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PROFESSIONAL RESULTS DASHBOARD -->
+    <div class="results-dashboard" id="resultsDashboard">
+      <div class="glass-panel" style="border-color: rgba(96, 165, 250, 0.35);">
+        
+        <!-- Opportunity Snapshot Strip -->
+        <div class="opportunity-strip" id="opportunityStrip">
+          <div class="opp-chip">
+            <div class="opp-chip-label">Claimed Company</div>
+            <div class="opp-chip-val" id="snapCompany">—</div>
+          </div>
+          <div class="opp-chip">
+            <div class="opp-chip-label">Role / Title</div>
+            <div class="opp-chip-val" id="snapRole">—</div>
+          </div>
+          <div class="opp-chip">
+            <div class="opp-chip-label">Stipend</div>
+            <div class="opp-chip-val" id="snapStipend">—</div>
+          </div>
+          <div class="opp-chip">
+            <div class="opp-chip-label">Duration</div>
+            <div class="opp-chip-val" id="snapDuration">—</div>
+          </div>
+          <div class="opp-chip">
+            <div class="opp-chip-label">Recruiter</div>
+            <div class="opp-chip-val" id="snapRecruiter">—</div>
+          </div>
+        </div>
+
+        <!-- Overall Assessment Card -->
+        <div class="results-header-card">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem; flex-wrap: wrap;">
+              <span id="resCategoryBadge" class="badge badge-rose">High Concern</span>
+              <span id="resDate" style="font-size: 0.8rem; color: var(--text-muted);">Analyzed: Just now</span>
+              <span id="resConfidence" style="font-size: 0.8rem; color: #93c5fd; font-weight: 600;">Confidence: High</span>
+            </div>
+
+            <h3 id="resCompany" style="font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.25rem;">
+              Company Name
+            </h3>
+            <p id="resTitle" style="font-size: 1.05rem; color: #93c5fd; font-weight: 600; margin-bottom: 0.85rem;">
+              Internship Title
+            </p>
+            <p id="resSummary" style="font-size: 0.94rem; color: var(--text-muted); line-height: 1.65; max-width: 680px;">
+              Summary of automated assessment and detected warning signs.
+            </p>
+
+            <!-- Score Breakdown Bars -->
+            <div class="breakdown-box" id="scoreBreakdownBox">
+              <div class="breakdown-title">Evidence Score Breakdown (Observed Risk Points)</div>
+              <div id="scoreBreakdownRows"></div>
+            </div>
+          </div>
+
+          <!-- Circular Risk Indicator Gauge -->
+          <div class="gauge-box">
+            <svg class="gauge-svg" viewBox="0 0 160 160">
+              <circle class="gauge-bg" cx="80" cy="80" r="60"></circle>
+              <circle id="gaugeCircle" class="gauge-fill" cx="80" cy="80" r="60" stroke="#ef4444" stroke-dasharray="377" stroke-dashoffset="100"></circle>
+              <text id="gaugeScore" class="gauge-score-text" x="80" y="86">0</text>
+              <text class="gauge-subtext" x="80" y="106">RISK SCORE (0–100)</text>
+            </svg>
+            <div style="font-size: 0.74rem; color: var(--text-dim); text-align: center; margin-top: 0.35rem;">
+              Measures observed warning strength, not fraud probability.
+            </div>
+
+            <div class="gauge-legend">
+              <div><span class="legend-dot" style="background: #10b981;"></span>0–24 Lower Risk</div>
+              <div><span class="legend-dot" style="background: #f59e0b;"></span>25–49 Caution</div>
+              <div><span class="legend-dot" style="background: #f97316;"></span>50–74 High Concern</div>
+              <div><span class="legend-dot" style="background: #ef4444;"></span>75–100 Very High</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Navigation Tabs -->
+        <div class="dashboard-tabs">
+          <button class="tab-btn active" data-tab="summary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+            Warning Signs
+            <span class="tab-count" id="countWarnings">0</span>
+          </button>
+          <button class="tab-btn" data-tab="crossSource">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 16 3-8 3 8c-.87.06-1.33.18-2 .5-1-.5-2-.5-4-.5Z"/><path d="m2 16 3-8 3 8c-.87.06-1.33.18-2 .5-1-.5-2-.5-4-.5Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg>
+            Cross-Source
+            <span class="tab-count" id="countCross">0</span>
+          </button>
+          <button class="tab-btn" data-tab="deepIntel">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            Gov Registry &amp; Reddit
+          </button>
+          <button class="tab-btn" data-tab="evidenceLedger">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+            Evidence Ledger
+            <span class="tab-count" id="countLedger">0</span>
+          </button>
+          <button class="tab-btn" data-tab="positiveMissing">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            Positive &amp; Missing
+          </button>
+          <button class="tab-btn" data-tab="recommendations">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Next Steps
+          </button>
+        </div>
+
+        <!-- Tab 1: Warning Signs -->
+        <div class="tab-content active" id="tab-summary">
+          <div id="warningSignsList"></div>
+        </div>
+
+        <!-- Tab 2: Cross-Source Comparison -->
+        <div class="tab-content" id="tab-crossSource">
+          <div id="crossSourceContent"></div>
+        </div>
+
+        <!-- Tab 3: Deep Intel -->
+        <div class="tab-content" id="tab-deepIntel">
+          <div id="deepIntelContent"></div>
+        </div>
+
+        <!-- Tab 4: Evidence Ledger -->
+        <div class="tab-content" id="tab-evidenceLedger">
+          <div id="evidenceLedgerContent"></div>
+        </div>
+
+        <!-- Tab 5: Positive & Missing Info -->
+        <div class="tab-content" id="tab-positiveMissing">
+          <div id="positiveMissingContent"></div>
+        </div>
+
+        <!-- Tab 6: Recommended Actions -->
+        <div class="tab-content" id="tab-recommendations">
+          <div id="recommendationsContent"></div>
+        </div>
+
+        <!-- Report Export Bar -->
+        <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div style="font-size: 0.78rem; color: var(--text-dim);">
+            Automated assessment results do not constitute definitive legal or factual determinations.
+          </div>
+          <div style="display: flex; gap: 0.75rem;">
+            <button class="btn btn-secondary btn-sm" id="copySummaryBtn">📋 Copy Summary</button>
+            <button class="btn btn-primary btn-sm" id="downloadReportBtn">🖨️ Download / Print PDF Report</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="container" id="howItWorksSection" style="padding-top: 4.5rem;">
+    <div class="section-heading">
+      <h2>How InternShield AI Works</h2>
+      <p>Four transparent verification steps evaluate every internship opportunity without jumping to conclusions from a single keyword.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem;">
+      <div class="trust-card" style="display: block;">
+        <span style="font-size: 1.45rem; font-weight: 800; color: #60a5fa; margin-bottom: 0.45rem; display: block;">01</span>
+        <h4 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Upload Ad or Paste Link</h4>
+        <p style="font-size: 0.86rem; color: var(--text-muted);">Submit a screenshot of the recruitment poster, paste the application link, or combine both for cross-source matching.</p>
+      </div>
+
+      <div class="trust-card" style="display: block;">
+        <span style="font-size: 1.45rem; font-weight: 800; color: #a78bfa; margin-bottom: 0.45rem; display: block;">02</span>
+        <h4 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Inspect All Available Evidence</h4>
+        <p style="font-size: 0.86rem; color: var(--text-muted);">The engine runs SSRF-guarded link inspection, OCR text extraction, corporate registry lookups, and Reddit scam searches.</p>
+      </div>
+
+      <div class="trust-card" style="display: block;">
+        <span style="font-size: 1.45rem; font-weight: 800; color: #22d3ee; margin-bottom: 0.45rem; display: block;">03</span>
+        <h4 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Review Risk &amp; Citations</h4>
+        <p style="font-size: 0.86rem; color: var(--text-muted);">Explore Tier 1–4 sources, contradictions, missing data, and exact point breakdowns in an explainable ledger.</p>
+      </div>
+
+      <div class="trust-card" style="display: block;">
+        <span style="font-size: 1.45rem; font-weight: 800; color: #34d399; margin-bottom: 0.45rem; display: block;">04</span>
+        <h4 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Follow Recommended Steps</h4>
+        <p style="font-size: 0.86rem; color: var(--text-muted);">Verify directly on official career portals, protect your bank &amp; ID details, and download a PDF safety report.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Awareness & Safety Guide Section -->
+  <section class="container" id="safetySection" style="padding-top: 4.5rem;">
+    <div class="section-heading">
+      <h2>Student Internship Safety Guide</h2>
+      <p>Recognize the six most common internship scam tactics targeting college students and how to stay protected.</p>
+    </div>
+
+    <div class="awareness-grid">
+      <div class="awareness-card">
+        <div class="awareness-header">
+          <span class="awareness-badge">OFFER SCAM</span>
+          <h4 style="font-size: 1.02rem;">Fake Internship Offers</h4>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.7rem;">
+          Unsolicited offer letters promising high stipends with zero technical interview or vague job duties.
+        </p>
+        <p style="font-size: 0.82rem; color: #34d399;">
+          <strong>Protect Yourself:</strong> Cross-check the role ID on the company's official careers page before accepting.
+        </p>
+      </div>
+
+      <div class="awareness-card">
+        <div class="awareness-header">
+          <span class="awareness-badge">HIGH RISK</span>
+          <h4 style="font-size: 1.02rem;">Registration-Fee Scams</h4>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.7rem;">
+          Demands for upfront "registration fees", "security deposits", or "laptop insurance" promised as refundable after onboarding.
+        </p>
+        <p style="font-size: 0.82rem; color: #34d399;">
+          <strong>Protect Yourself:</strong> Legitimate internships pay students. Real companies never charge candidates to work.
+        </p>
+      </div>
+
+      <div class="awareness-card">
+        <div class="awareness-header">
+          <span class="awareness-badge">IMPERSONATION</span>
+          <h4 style="font-size: 1.02rem;">Fake HR Representatives</h4>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.7rem;">
+          Impersonators claiming to represent Fortune 500 firms while emailing from @gmail.com or free webmail domains.
+        </p>
+        <p style="font-size: 0.82rem; color: #34d399;">
+          <strong>Protect Yourself:</strong> Verify recruiter identity on LinkedIn and confirm emails end with the corporate domain.
+        </p>
+      </div>
+
+      <div class="awareness-card">
+        <div class="awareness-header">
+          <span class="awareness-badge">MESSAGING</span>
+          <h4 style="font-size: 1.02rem;">WhatsApp &amp; Telegram Outreach</h4>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.7rem;">
+          Cold messages on WhatsApp or Telegram rushing you to "confirm your slot within 2 hours" via a shortened link.
+        </p>
+        <p style="font-size: 0.82rem; color: #34d399;">
+          <strong>Protect Yourself:</strong> Insist on formal email communication and never submit to artificial urgency traps.
+        </p>
+      </div>
+
+      <div class="awareness-card">
+        <div class="awareness-header">
+          <span class="awareness-badge">CERTIFICATE MILL</span>
+          <h4 style="font-size: 1.02rem;">Fake Internship Certificates</h4>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.7rem;">
+          Mass-acceptance programs sending automated tasks with zero mentorship, then charging money to unlock a certificate.
+        </p>
+        <p style="font-size: 0.82rem; color: #34d399;">
+          <strong>Protect Yourself:</strong> Employers value real projects and code reviews, not paid completion certificates.
+        </p>
+      </div>
+
+      <div class="awareness-card">
+        <div class="awareness-header">
+          <span class="awareness-badge">PHISHING</span>
+          <h4 style="font-size: 1.02rem;">Phishing Application Forms</h4>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.7rem;">
+          Unbranded Google Forms collecting Aadhaar, SSN, bank account numbers, or OTPs under the excuse of stipend setup.
+        </p>
+        <p style="font-size: 0.82rem; color: #34d399;">
+          <strong>Protect Yourself:</strong> Never share government IDs, passwords, or banking details on informal application forms.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authentication Modal (Sign In & Register) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-content" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="authModalTitle" style="font-size: 1.2rem; font-weight: 700;">Account Sign In</h3>
+        <button class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
+        <button type="button" class="btn btn-secondary btn-sm" id="authTabSignIn" style="flex: 1; background: rgba(59, 130, 246, 0.2); border-color: rgba(96, 165, 250, 0.4);">Sign In</button>
+        <button type="button" class="btn btn-outline btn-sm" id="authTabRegister" style="flex: 1;">Create Account</button>
+      </div>
+
+      <form id="authForm" style="display: grid; gap: 1rem;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="authUsername">Username</label>
+          <input type="text" id="authUsername" class="form-input" required autocomplete="username" placeholder="e.g. admin or student_name">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="authPassword">Password</label>
+          <input type="password" id="authPassword" class="form-input" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+
+        <div id="authErrorMsg" style="color: #f87171; font-size: 0.82rem; display: none;"></div>
+
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="margin-top: 0.25rem;">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Protected Admin Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-size: 1.2rem; font-weight: 700;">Admin Platform Configuration</h3>
+        <button class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; font-size: 0.8rem; color: #93c5fd;">
+        🔒 <strong>RBAC Protected:</strong> Only authenticated Administrators can view or modify API credentials and Supabase sync.
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="anthropicKeyInput">Anthropic Claude API Key (Optional)</label>
+        <input type="password" id="anthropicKeyInput" class="form-input" placeholder="sk-ant-api03-...">
+        <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.3rem;">Used for advanced LLM evidence adjudication (Claude 3.5 Sonnet).</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="supabaseUrlInput">Supabase Project URL (Optional)</label>
+        <input type="text" id="supabaseUrlInput" class="form-input" placeholder="https://your-project.supabase.co">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="supabaseKeyInput">Supabase Anon / Service Key (Optional)</label>
+        <input type="password" id="supabaseKeyInput" class="form-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+        <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.3rem;">Used to sync scan history and community reports with your cloud database.</p>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveSettingsBtn">Save &amp; Test Connection</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-content" style="max-width: 740px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.2rem; font-weight: 700;">Previous Internship Scans</h3>
+        <button class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div id="historyListContainer" style="max-height: 60vh; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- Community Reports Modal -->
+  <div class="modal-backdrop" id="reportsModal">
+    <div class="modal-content" style="max-width: 780px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.2rem; font-weight: 700;">Community Scam Reports</h3>
+        <button class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <details style="background: rgba(6, 11, 22, 0.7); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1.25rem;">
+        <summary style="font-size: 0.9rem; font-weight: 600; color: #93c5fd; cursor: pointer;">
+          + Report a Suspicious Internship Advertisement
+        </summary>
+        <form id="submitReportForm" style="margin-top: 1rem; display: grid; gap: 0.75rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div>
+              <label class="form-label">Company Name</label>
+              <input type="text" name="reportCompany" class="form-input" required placeholder="e.g. Apex Tech">
+            </div>
+            <div>
+              <label class="form-label">Internship Title</label>
+              <input type="text" name="reportTitle" class="form-input" required placeholder="e.g. Python Intern">
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div>
+              <label class="form-label">Scam Category</label>
+              <select name="reportType" class="form-select">
+                <option value="Registration Fee Demanded">Registration Fee Demanded</option>
+                <option value="WhatsApp / Telegram Phishing">WhatsApp / Telegram Phishing</option>
+                <option value="Fake Certificate Mill">Fake Certificate Mill</option>
+                <option value="Brand Impersonation">Brand Impersonation</option>
+                <option value="Unpaid Task Fraud">Unpaid Task Fraud</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Fee Demanded (if any)</label>
+              <input type="text" name="reportFee" class="form-input" placeholder="e.g. Rs 1,500 or $50">
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Incident Description &amp; Evidence</label>
+            <textarea name="reportDesc" class="form-textarea" rows="3" required placeholder="Describe what happened, contact details used, messages received..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" style="justify-self: end;">Submit Report</button>
+        </form>
+      </details>
+
+      <div id="communityReportsList" style="max-height: 55vh; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+          <img src="assets/shield-logo.svg" alt="Logo" width="24" height="24">
+          <h4 style="font-weight: 700; color: #fff;">InternShield AI</h4>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; max-width: 320px;">
+          Smart Fake Internship &amp; Fraud Detection Platform helping students verify career opportunities with evidence-driven intelligence.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#checkSection">Check Internship</a></li>
+          <li><a href="#howItWorksSection">How It Works</a></li>
+          <li><a href="#safetySection">Safety Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Community</h5>
+        <ul>
+          <li><a href="#reportsModal" data-modal="reportsModal">Community Reports</a></li>
+          <li><a href="#reportsModal" data-modal="reportsModal">Report Suspicious Ad</a></li>
+          <li><a href="#historyModal" data-modal="historyModal">Scan History</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Security &amp; Integrations</h5>
+        <ul>
+          <li><a href="#settingsModal" data-modal="settingsModal">Anthropic Claude API</a></li>
+          <li><a href="#settingsModal" data-modal="settingsModal">Supabase Database</a></li>
+          <li><a href="#checkSection">Government Registries</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-disclaimer">
+      <p>
+        <strong>Legal Disclaimer:</strong> InternShield AI provides automated risk assessments based on pattern recognition, multi-source evidence extraction, and public records. The score and indicators are informational assessments and do not constitute definitive legal or factual determinations of fraud.
+      </p>
+      <p style="margin-top: 0.5rem;">
+        © 2026 InternShield AI. All rights reserved. Built for student cybersecurity awareness.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
